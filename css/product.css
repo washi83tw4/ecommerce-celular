@@ -18,13 +18,14 @@
   padding:0 20px;
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:60px;
+  gap:18px;
 }
 
 .product-gallery,
 .product-details{
   background:white;
   border-radius:30px;
+  margin-top:80px;
   padding:30px;
   box-shadow:0 10px 30px rgba(0,0,0,.05);
 }
@@ -44,7 +45,8 @@
 
 .gallery-thumbs{
   display:flex;
-  gap:15px;
+  gap:14px;
+  margin-top:18px;
 }
 
 .thumb{
@@ -245,4 +247,11 @@
 
 .related-card:hover{
   transform:translateY(-6px);
+}
+.centered-product-header{
+  justify-content:center;
+}
+
+.centered-product-header .logo{
+  margin:auto;
 }

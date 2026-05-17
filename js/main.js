@@ -91,6 +91,12 @@ const orderSelect = document.getElementById("orderSelect");
 const filtrosCheckbox = document.querySelectorAll(".filters input[type='checkbox']");
 const clearFiltersButton = document.getElementById("clearFilters");
 
+const openMobileMenu = document.getElementById("openMobileMenu");
+const closeMobileMenu = document.getElementById("closeMobileMenu");
+const mobileMenuPanel = document.getElementById("mobileMenuPanel");
+const mobileMenuOverlay = document.getElementById("mobileMenuOverlay");
+const mobileMenuLinks = document.querySelectorAll(".mobile-menu-links a[data-category]");
+
 function formatarPreco(valor) {
   return valor.toLocaleString("pt-BR", {
     style: "currency",
@@ -322,6 +328,32 @@ function rolarAteProdutos() {
   }
 }
 
+function filtrarPorCategoria(categoria) {
+  limparTodosOsFiltros();
+
+  let filtrados = produtos;
+
+  if (categoria !== "Todos") {
+    filtrados = produtos.filter((produto) => {
+      if (categoria === "Acessórios") {
+        return (
+          produto.categoria === "Fones" ||
+          produto.categoria === "Carregadores" ||
+          produto.categoria === "Capinhas"
+        );
+      }
+
+      return (
+        produto.marca === categoria ||
+        produto.categoria === categoria
+      );
+    });
+  }
+
+  mostrarProdutos(filtrados);
+  rolarAteProdutos();
+}
+
 /* ===== MENU DO TOPO ===== */
 
 const categoryButtons = document.querySelectorAll(".menu a");
@@ -330,31 +362,62 @@ categoryButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
     e.preventDefault();
 
-    limparTodosOsFiltros();
-
     categoryButtons.forEach((btn) => {
       btn.classList.remove("active");
     });
 
     button.classList.add("active");
 
-    const categoria = button.dataset.category;
+    filtrarPorCategoria(button.dataset.category);
+  });
+});
 
-    if (categoria === "Todos") {
-      mostrarProdutos(produtos);
-      rolarAteProdutos();
-      return;
-    }
+/* ===== MENU MOBILE ===== */
 
-    const filtrados = produtos.filter((produto) => {
-      return (
-        produto.marca === categoria ||
-        produto.categoria === categoria
-      );
-    });
+function abrirMenuMobile() {
+  if (mobileMenuPanel) {
+    mobileMenuPanel.classList.add("active-mobile-menu");
+  }
 
-    mostrarProdutos(filtrados);
-    rolarAteProdutos();
+  if (mobileMenuOverlay) {
+    mobileMenuOverlay.classList.add("active-mobile-overlay");
+  }
+
+  document.body.classList.add("menu-mobile-open");
+}
+
+function fecharMenuMobile() {
+  if (mobileMenuPanel) {
+    mobileMenuPanel.classList.remove("active-mobile-menu");
+  }
+
+  if (mobileMenuOverlay) {
+    mobileMenuOverlay.classList.remove("active-mobile-overlay");
+  }
+
+  document.body.classList.remove("menu-mobile-open");
+}
+
+if (openMobileMenu) {
+  openMobileMenu.addEventListener("click", abrirMenuMobile);
+}
+
+if (closeMobileMenu) {
+  closeMobileMenu.addEventListener("click", fecharMenuMobile);
+}
+
+if (mobileMenuOverlay) {
+  mobileMenuOverlay.addEventListener("click", fecharMenuMobile);
+}
+
+mobileMenuLinks.forEach((link) => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const categoria = link.dataset.category;
+
+    fecharMenuMobile();
+    filtrarPorCategoria(categoria);
   });
 });
 
@@ -364,34 +427,7 @@ const quickCards = document.querySelectorAll(".quick-card");
 
 quickCards.forEach((card) => {
   card.addEventListener("click", () => {
-    const categoria = card.dataset.category;
-
-    limparTodosOsFiltros();
-
-    let filtrados = produtos;
-
-    if (categoria === "Apple") {
-      filtrados = produtos.filter((produto) => produto.marca === "Apple");
-    }
-
-    if (categoria === "Samsung") {
-      filtrados = produtos.filter((produto) => produto.marca === "Samsung");
-    }
-
-    if (categoria === "Acessórios") {
-      filtrados = produtos.filter((produto) =>
-        produto.categoria === "Fones" ||
-        produto.categoria === "Carregadores" ||
-        produto.categoria === "Capinhas"
-      );
-    }
-
-    if (categoria === "Smartwatch") {
-      filtrados = produtos.filter((produto) => produto.categoria === "Smartwatch");
-    }
-
-    mostrarProdutos(filtrados);
-    rolarAteProdutos();
+    filtrarPorCategoria(card.dataset.category);
   });
 });
 

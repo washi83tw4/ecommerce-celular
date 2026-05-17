@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>SmartFone Store</title>
-<link rel="icon" href="./img/icon.png">
+  <link rel="icon" href="./img/icon.png">
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/home.css">
@@ -54,9 +55,13 @@
 
   </div>
 
-  <header class="header">
+  <header class="product-header centered-product-header">
 
     <div class="header-content">
+
+      <button class="mobile-menu-button" id="openMobileMenu" type="button">
+        ☰
+      </button>
 
       <a href="index.html" class="logo">
         Smart<span>Fone</span>
@@ -97,6 +102,37 @@
     </div>
 
   </header>
+
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+  <aside class="mobile-menu-panel" id="mobileMenuPanel">
+
+    <div class="mobile-menu-header">
+
+      <h2>
+        Smart<span>Fone</span>
+      </h2>
+
+      <button id="closeMobileMenu" type="button">
+        ×
+      </button>
+
+    </div>
+
+    <div class="mobile-menu-links">
+
+      <a href="#" data-category="Todos">🏠 Início</a>
+      <a href="#" data-category="Apple">📱 iPhone</a>
+      <a href="#" data-category="Samsung">📲 Samsung</a>
+      <a href="#" data-category="Motorola">📱 Motorola</a>
+      <a href="#" data-category="Xiaomi">📱 Xiaomi</a>
+      <a href="#" data-category="Smartwatch">⌚ Smartwatches</a>
+      <a href="#" data-category="Acessórios">🎧 Acessórios</a>
+      <a href="admin.html">⚙ Painel Admin</a>
+
+    </div>
+
+  </aside>
 
   <nav class="menu">
 
@@ -384,8 +420,6 @@
       <p>WhatsApp: (51) 99268-6368</p>
       <p>Email: tek71242@gmail.com</p>
     </div>
-
-    
 
   </footer>
 
