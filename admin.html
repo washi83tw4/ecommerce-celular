@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Painel Admin - SmartFone</title>
+<link rel="icon" href="./img/icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+<body>
+
+  <!-- LOGIN DEMO -->
+
+  <section class="admin-login-screen" id="adminLoginScreen">
+
+    <div class="admin-login-box">
+
+      <h1>
+        Smart<span>Fone</span>
+      </h1>
+
+      <h2>
+        Acesso administrativo
+      </h2>
+
+      <p>
+        Painel demonstrativo protegido para mostrar funções
+        de cadastro, edição e exclusão de produtos.
+      </p>
+
+      <div class="demo-access">
+        <strong>Login demo</strong>
+        <span>Usuário: admin</span>
+        <span>Senha: 1234</span>
+      </div>
+
+      <form id="adminLoginForm">
+
+        <div class="admin-group">
+          <label>Usuário</label>
+          <input type="text" id="adminUser" placeholder="Digite admin" required>
+        </div>
+
+        <div class="admin-group">
+          <label>Senha</label>
+          <input type="password" id="adminPassword" placeholder="Digite 1234" required>
+        </div>
+
+        <button class="save-product-button" type="submit">
+          Entrar no painel
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- PAINEL -->
+
+  <div class="admin-layout admin-hidden" id="adminLayout">
+
+    <aside class="admin-sidebar">
+
+      <div>
+
+        <h2 class="admin-logo">
+          Smart<span>Fone</span>
+        </h2>
+
+        <nav class="admin-menu">
+
+          <a class="active-admin" href="#" onclick="abrirPaginaAdmin(event, 'geral')">
+            Geral
+          </a>
+
+          <a href="#" onclick="abrirPaginaAdmin(event, 'produtos')">
+            📦 Produtos
+          </a>
+
+          <a href="#" onclick="mostrarEmDesenvolvimento(event)">
+            🛒 Pedidos
+          </a>
+
+          <a href="#" onclick="mostrarEmDesenvolvimento(event)">
+            👥 Clientes
+          </a>
+
+          <a href="#" onclick="mostrarEmDesenvolvimento(event)">
+            📊 Relatórios
+          </a>
+
+          <a href="#" onclick="mostrarEmDesenvolvimento(event)">
+            ⚙ Configurações
+          </a>
+
+        </nav>
+
+      </div>
+
+      <div class="admin-sidebar-actions">
+
+        <a class="back-store" href="index.html">
+          ← Voltar para loja
+        </a>
+
+        <button id="logoutAdmin" class="logout-admin">
+          Sair do painel
+        </button>
+
+      </div>
+
+    </aside>
+
+    <main class="admin-content">
+
+      <!-- PÁGINA GERAL -->
+
+      <section id="paginaGeral">
+
+        <header class="admin-header">
+
+          <div>
+            <span class="admin-tag">
+              Painel administrativo
+            </span>
+
+            <h1>
+              Visão geral
+            </h1>
+          </div>
+
+        </header>
+
+        <section class="dashboard-warning">
+          <strong>Modo demonstração</strong>
+
+          <p>
+            Este painel é apenas uma simulação para portfólio.
+            Os dados são salvos somente no navegador da pessoa.
+          </p>
+        </section>
+
+        <section class="admin-stats">
+
+          <article class="admin-stat-card">
+            <span>Produtos</span>
+            <strong>128</strong>
+          </article>
+
+          <article class="admin-stat-card">
+            <span>Pedidos hoje</span>
+            <strong>42</strong>
+          </article>
+
+          <article class="admin-stat-card">
+            <span>Faturamento</span>
+            <strong>R$ 18.920</strong>
+          </article>
+
+          <article class="admin-stat-card">
+            <span>Clientes</span>
+            <strong>1.204</strong>
+          </article>
+
+        </section>
+
+        <section class="admin-dashboard">
+
+          <article class="dashboard-card sales-chart-card">
+
+            <div class="dashboard-card-header">
+
+              <div>
+                <span>Vendas</span>
+                <h2>Resumo semanal</h2>
+              </div>
+
+              <strong>+24%</strong>
+
+            </div>
+
+            <div class="bar-chart">
+              <div style="height:45%"><span>Seg</span></div>
+              <div style="height:70%"><span>Ter</span></div>
+              <div style="height:55%"><span>Qua</span></div>
+              <div style="height:85%"><span>Qui</span></div>
+              <div style="height:65%"><span>Sex</span></div>
+              <div style="height:95%"><span>Sáb</span></div>
+              <div style="height:78%"><span>Dom</span></div>
+            </div>
+
+          </article>
+
+          <article class="dashboard-card category-chart-card">
+
+            <div class="dashboard-card-header">
+
+              <div>
+                <span>Categorias</span>
+                <h2>Mais vendidas</h2>
+              </div>
+
+            </div>
+
+            <div class="category-progress">
+
+              <div>
+                <p>Smartphones <strong>68%</strong></p>
+                <span><i style="width:68%"></i></span>
+              </div>
+
+              <div>
+                <p>Fones <strong>42%</strong></p>
+                <span><i style="width:42%"></i></span>
+              </div>
+
+              <div>
+                <p>Carregadores <strong>35%</strong></p>
+                <span><i style="width:35%"></i></span>
+              </div>
+
+              <div>
+                <p>Smartwatch <strong>27%</strong></p>
+                <span><i style="width:27%"></i></span>
+              </div>
+
+            </div>
+
+          </article>
+
+          <article class="dashboard-card orders-card">
+
+            <div class="dashboard-card-header">
+
+              <div>
+                <span>Pedidos</span>
+                <h2>Recentes</h2>
+              </div>
+
+            </div>
+
+            <div class="recent-orders">
+
+              <div>
+                <strong>#1024</strong>
+                <p>iPhone 13</p>
+                <span>R$ 3.299</span>
+              </div>
+
+              <div>
+                <strong>#1025</strong>
+                <p>Galaxy S23</p>
+                <span>R$ 2.899</span>
+              </div>
+
+              <div>
+                <strong>#1026</strong>
+                <p>Fone Bluetooth</p>
+                <span>R$ 199</span>
+              </div>
+
+            </div>
+
+          </article>
+
+        </section>
+
+      </section>
+
+      <!-- PÁGINA PRODUTOS -->
+
+      <section id="paginaProdutos" style="display: none;">
+
+        <header class="admin-header">
+
+          <div>
+            <span class="admin-tag">
+              Produtos
+            </span>
+
+            <h1>
+              Gerenciar produtos
+            </h1>
+          </div>
+
+        </header>
+
+        <section class="dashboard-warning">
+          <strong>Área de produtos</strong>
+
+          <p>
+            Cadastre, pesquise, edite e exclua produtos da loja.
+          </p>
+        </section>
+
+        <section class="admin-grid" id="produtos">
+
+          <!-- FORM -->
+
+          <section class="admin-form-card">
+
+            <div class="admin-card-header">
+
+              <div>
+                <h2>
+                  Cadastrar produto
+                </h2>
+
+                <p>
+                  Adicione novos produtos para aparecerem no painel.
+                </p>
+              </div>
+
+            </div>
+
+            <form class="admin-form" id="adminForm">
+
+              <div class="admin-form-grid">
+
+                <div class="admin-group">
+                  <label>Nome do produto</label>
+                  <input type="text" id="adminName" placeholder="Ex: iPhone 15 Pro" required>
+                </div>
+
+                <div class="admin-group">
+
+                  <label>Categoria</label>
+
+                  <select id="adminCategory" required>
+                    <option>Selecione</option>
+                    <option>Smartphones</option>
+                    <option>Fones</option>
+                    <option>Capinhas</option>
+                    <option>Carregadores</option>
+                    <option>Smartwatch</option>
+                  </select>
+
+                </div>
+
+                <div class="admin-group">
+
+                  <label>Marca</label>
+
+                  <select id="adminBrand" required>
+                    <option>Selecione</option>
+                    <option>Apple</option>
+                    <option>Samsung</option>
+                    <option>Motorola</option>
+                    <option>Xiaomi</option>
+                  </select>
+
+                </div>
+
+                <div class="admin-group">
+                  <label>Preço</label>
+                  <input type="text" id="adminPrice" placeholder="Ex: R$ 3.299,00" required>
+                </div>
+
+                <div class="admin-group full-width">
+                  <label>Descrição</label>
+                  <textarea id="adminDescription" placeholder="Descrição do produto..."></textarea>
+                </div>
+
+                <div class="admin-group full-width">
+                  <label>URL da imagem</label>
+                  <input type="text" id="adminImage" placeholder="Cole URL da imagem" required>
+                </div>
+
+              </div>
+
+              <button class="save-product-button">
+                Salvar produto
+              </button>
+
+            </form>
+
+          </section>
+
+          <!-- LISTA -->
+
+          <section class="admin-products-card">
+
+            <div class="admin-card-header">
+
+              <div>
+                <h2>
+                  Produtos registrados
+                </h2>
+
+                <p>
+                  Pesquise, edite ou exclua os produtos cadastrados.
+                </p>
+              </div>
+
+            </div>
+
+            <div class="admin-group" style="margin-bottom: 18px;">
+              <label>Pesquisar produto</label>
+
+              <input
+                type="text"
+                id="adminSearchProduct"
+                placeholder="Digite o nome, categoria ou preço..."
+                oninput="pesquisarProdutoAdmin()"
+              >
+            </div>
+
+            <div class="admin-table">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                  </tr>
+
+                </thead>
+
+                <tbody id="adminProductsList">
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </section>
+
+        </section>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="js/admin.js"></script>
+
+  <script>
+    function abrirPaginaAdmin(event, pagina) {
+      event.preventDefault();
+
+      const paginaGeral = document.getElementById("paginaGeral");
+      const paginaProdutos = document.getElementById("paginaProdutos");
+      const linksMenu = document.querySelectorAll(".admin-menu a");
+
+      linksMenu.forEach((link) => {
+        link.classList.remove("active-admin");
+      });
+
+      event.currentTarget.classList.add("active-admin");
+
+      if (pagina === "geral") {
+        paginaGeral.style.display = "block";
+        paginaProdutos.style.display = "none";
+      }
+
+      if (pagina === "produtos") {
+        paginaGeral.style.display = "none";
+        paginaProdutos.style.display = "block";
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function mostrarEmDesenvolvimento(event) {
+      event.preventDefault();
+      alert("Essa área ainda está em desenvolvimento.");
+    }
+
+    function pesquisarProdutoAdmin() {
+      const campoPesquisa = document
+        .getElementById("adminSearchProduct")
+        .value
+        .toLowerCase();
+
+      const linhas = document.querySelectorAll("#adminProductsList tr");
+
+      linhas.forEach((linha) => {
+        const textoLinha = linha.innerText.toLowerCase();
+
+        if (textoLinha.includes(campoPesquisa)) {
+          linha.style.display = "";
+        } else {
+          linha.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

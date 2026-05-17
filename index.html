@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SmartFone Store</title>
+<link rel="icon" href="./img/icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/product.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+<body>
+
+  <div class="site-loader" id="siteLoader">
+
+    <div class="loader-content">
+
+      <div class="loader-logo">
+        Smart<span>Fone</span>
+      </div>
+
+      <div class="loader-spinner"></div>
+
+      <p>Carregando experiência...</p>
+
+    </div>
+
+  </div>
+
+  <div class="top-offer">
+
+    <div>
+      <strong>15% OFF NO PIX</strong>
+      <span>Aproveite por tempo limitado</span>
+    </div>
+
+    <div class="timer">
+      <div><strong id="days">01</strong><span>dias</span></div>
+      <div><strong id="hours">10</strong><span>horas</span></div>
+      <div><strong id="minutes">14</strong><span>min</span></div>
+      <div><strong id="seconds">43</strong><span>seg</span></div>
+    </div>
+
+    <div class="coupon">
+      Cupom R$ 100 OFF: <strong>SMART100</strong>
+      <button>Conferir</button>
+    </div>
+
+  </div>
+
+  <header class="header">
+
+    <div class="header-content">
+
+      <a href="index.html" class="logo">
+        Smart<span>Fone</span>
+      </a>
+
+      <div class="search-box">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Encontre celulares, fones e acessórios..."
+        >
+
+        <button>🔍</button>
+
+      </div>
+
+      <a href="admin.html" class="admin-link">
+        Painel Admin
+      </a>
+
+      <div class="header-actions">
+
+        <button id="favoriteButton">
+          ❤️ <span id="favoriteCount">0</span>
+        </button>
+
+        <button id="cartButton">
+          🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="openLogin">
+          👤 Entrar
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <nav class="menu">
+
+    <a href="#" data-category="Todos">Categorias</a>
+    <a href="#" data-category="Apple">iPhone</a>
+    <a href="#" data-category="Samsung">Samsung</a>
+    <a href="#" data-category="Motorola">Motorola</a>
+    <a href="#" data-category="Xiaomi">Xiaomi</a>
+    <a href="#" data-category="Notebooks">Notebooks</a>
+    <a href="#" data-category="Smartwatch">Smartwatches</a>
+    <a href="#" data-category="Acessórios">Acessórios</a>
+    <a class="active" href="#" data-category="Todos">Mais vendidos</a>
+
+  </nav>
+
+  <section class="hero carousel">
+
+    <div class="hero-particle one"></div>
+    <div class="hero-particle two"></div>
+    <div class="hero-particle three"></div>
+    <div class="hero-particle four"></div>
+
+    <button class="arrow left" id="prevSlide">
+      ‹
+    </button>
+
+    <div class="hero-content carousel-slide active-slide">
+
+      <div class="hero-text">
+
+        <span class="online-badge">
+          🌐 100% online
+        </span>
+
+        <h2>
+          Compre seu celular novo ou seminovo
+        </h2>
+
+        <p>
+          Avaliação rápida, compra segura e ofertas especiais para você.
+        </p>
+
+        <button class="hero-action">
+          Ver ofertas agora
+        </button>
+
+      </div>
+
+      <div class="phone-preview">
+
+        <div class="phone-card card-one"></div>
+        <div class="phone-card card-two"></div>
+        <div class="phone-card card-three"></div>
+
+      </div>
+
+    </div>
+
+    <div class="hero-content carousel-slide">
+
+      <div class="hero-text">
+
+        <span class="online-badge">
+          ⚡ Oferta especial
+        </span>
+
+        <h2>
+          Samsung Galaxy com desconto exclusivo
+        </h2>
+
+        <p>
+          Aproveite modelos selecionados com condições especiais no PIX.
+        </p>
+
+        <button class="hero-action">
+          Comprar Samsung
+        </button>
+
+      </div>
+
+      <div class="premium-showcase">
+
+        <div class="premium-card premium-one"></div>
+        <div class="premium-card premium-two"></div>
+        <div class="premium-card premium-three"></div>
+
+      </div>
+
+    </div>
+
+    <div class="hero-content carousel-slide">
+
+      <div class="hero-text">
+
+        <span class="online-badge">
+          🚚 Frete rápido
+        </span>
+
+        <h2>
+          Acessórios para completar seu setup
+        </h2>
+
+        <p>
+          Fones, carregadores, capinhas e smartwatches com visual moderno.
+        </p>
+
+        <button class="hero-action">
+          Ver acessórios
+        </button>
+
+      </div>
+
+      <div class="premium-showcase accessories-showcase">
+
+        <div class="premium-card accessory-one"></div>
+        <div class="premium-card accessory-two"></div>
+        <div class="premium-card accessory-three"></div>
+
+      </div>
+
+    </div>
+
+    <button class="arrow right" id="nextSlide">
+      ›
+    </button>
+
+    <div class="carousel-dots">
+
+      <button class="dot active-dot" data-slide="0"></button>
+      <button class="dot" data-slide="1"></button>
+      <button class="dot" data-slide="2"></button>
+
+    </div>
+
+  </section>
+
+  <section class="quick-categories">
+
+    <div class="quick-card" data-category="Apple">
+      <span>📱</span>
+      <h3>iPhones</h3>
+      <p>Modelos novos e seminovos</p>
+    </div>
+
+    <div class="quick-card" data-category="Samsung">
+      <span>📲</span>
+      <h3>Samsung</h3>
+      <p>Galaxy com ofertas especiais</p>
+    </div>
+
+    <div class="quick-card" data-category="Acessórios">
+      <span>🎧</span>
+      <h3>Acessórios</h3>
+      <p>Fones, cabos e carregadores</p>
+    </div>
+
+    <div class="quick-card" data-category="Smartwatch">
+      <span>⌚</span>
+      <h3>Smartwatches</h3>
+      <p>Tecnologia para o dia a dia</p>
+    </div>
+
+  </section>
+
+  <main class="main-container">
+
+    <aside class="filters">
+
+      <h3>Filtros</h3>
+
+      <button class="clear-filters" id="clearFilters">
+        Limpar filtros
+      </button>
+
+      <div class="filter-group">
+
+        <h4>Categoria</h4>
+
+        <label><input type="checkbox" checked> Smartphones</label>
+        <label><input type="checkbox"> Fones</label>
+        <label><input type="checkbox"> Carregadores</label>
+        <label><input type="checkbox"> Capinhas</label>
+        <label><input type="checkbox"> Smartwatch</label>
+
+      </div>
+
+      <div class="filter-group">
+
+        <h4>Marca</h4>
+
+        <label><input type="checkbox"> Apple</label>
+        <label><input type="checkbox"> Samsung</label>
+        <label><input type="checkbox"> Motorola</label>
+        <label><input type="checkbox"> Xiaomi</label>
+
+      </div>
+
+      <div class="filter-group">
+
+        <h4>Preço</h4>
+
+        <label><input type="checkbox"> Até R$ 500</label>
+        <label><input type="checkbox"> R$ 500 a R$ 1500</label>
+        <label><input type="checkbox"> Acima de R$ 1500</label>
+
+      </div>
+
+    </aside>
+
+    <section class="products-section">
+
+      <div class="section-header">
+
+        <div>
+          <h2>Produtos em destaque</h2>
+          <p><span id="productCount">0</span> produtos encontrados</p>
+        </div>
+
+        <select id="orderSelect">
+          <option>Relevância</option>
+          <option>Menor preço</option>
+          <option>Maior preço</option>
+          <option>Melhor avaliação</option>
+        </select>
+
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+    </section>
+
+  </main>
+
+  <section class="reviews-section">
+
+    <div class="reviews-header">
+
+      <span>⭐ Avaliações</span>
+      <h2>O que os clientes dizem</h2>
+      <p>Área demonstrativa para mostrar prova social em lojas virtuais.</p>
+
+    </div>
+
+    <div class="reviews-grid">
+
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Site bonito, fácil de usar e o carrinho funciona muito bem.</p>
+        <strong>Mariana Souza</strong>
+      </article>
+
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>Gostei da organização dos produtos e da finalização pelo WhatsApp.</p>
+        <strong>Rafael Lima</strong>
+      </article>
+
+      <article class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>Layout moderno, filtros úteis e aparência profissional.</p>
+        <strong>Camila Rocha</strong>
+      </article>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+
+    <div>
+      <h2>Smart<span>Fone</span></h2>
+      <p>Loja demonstrativa criada para portfólio de desenvolvimento web.</p>
+    </div>
+
+    <div>
+      <h3>Links</h3>
+      <a href="#">Produtos</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Contato</a>
+      <a href="admin.html">Painel Admin</a>
+    </div>
+
+    <div>
+      <h3>Contato</h3>
+      <p>WhatsApp: (51) 99268-6368</p>
+      <p>Email: tek71242@gmail.com</p>
+    </div>
+
+    
+
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+
+      <div>
+        <span>Seu carrinho</span>
+        <h2>Produtos</h2>
+      </div>
+
+      <button id="closeCart">×</button>
+
+    </div>
+
+    <div class="cart-items" id="cartItems">
+
+      <p class="empty-cart">
+        Seu carrinho está vazio.
+      </p>
+
+    </div>
+
+    <div class="cart-footer">
+
+      <div>
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+
+      <button id="checkoutButton">
+        Finalizar compra
+      </button>
+
+    </div>
+
+  </aside>
+
+  <section class="favorites-panel" id="favoritesPanel">
+
+    <div class="favorites-box">
+
+      <div class="favorites-header">
+
+        <h2>Meus favoritos</h2>
+        <button id="closeFavorites">×</button>
+
+      </div>
+
+      <div id="favoritesList">
+
+        <p class="empty-cart">
+          Nenhum produto favoritado.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="checkout-modal" id="checkoutModal">
+
+    <div class="checkout-box checkout-modern">
+
+      <div class="checkout-header">
+
+        <div>
+          <span>Compra segura</span>
+          <h2>Finalizar pedido</h2>
+          <p>Complete as etapas para enviar seu pedido pelo WhatsApp.</p>
+        </div>
+
+        <button id="closeCheckout">×</button>
+
+      </div>
+
+      <div class="checkout-steps">
+
+        <div class="checkout-step active-step">
+          <span>1</span>
+          <p>Dados</p>
+        </div>
+
+        <div class="checkout-line"></div>
+
+        <div class="checkout-step">
+          <span>2</span>
+          <p>Entrega</p>
+        </div>
+
+        <div class="checkout-line"></div>
+
+        <div class="checkout-step">
+          <span>3</span>
+          <p>Pagamento</p>
+        </div>
+
+      </div>
+
+      <div class="checkout-content">
+
+        <form class="checkout-form" id="checkoutForm">
+
+          <section class="checkout-stage active-checkout-stage" data-stage="1">
+
+            <h3>Dados do cliente</h3>
+
+            <div class="form-group">
+              <label for="customerName">Nome completo</label>
+              <input type="text" id="customerName" placeholder="Ex: Lucas Almeida" required>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Telefone / WhatsApp</label>
+              <input type="tel" id="customerPhone" placeholder="Ex: (51) 99999-9999" required>
+            </div>
+
+            <button type="button" class="next-checkout" data-next="2">
+              Continuar para entrega
+            </button>
+
+          </section>
+
+          <section class="checkout-stage" data-stage="2">
+
+            <h3>Entrega</h3>
+
+            <div class="form-group">
+              <label for="customerAddress">Endereço completo</label>
+              <input type="text" id="customerAddress" placeholder="Rua, número, bairro e cidade" required>
+            </div>
+
+            <div class="delivery-options">
+
+              <label>
+                <input type="radio" name="delivery" value="Entrega padrão" checked>
+                <div>
+                  <strong>Entrega padrão</strong>
+                  <p>Receba em até 5 dias úteis</p>
+                </div>
+                <span>R$ 19,90</span>
+              </label>
+
+              <label>
+                <input type="radio" name="delivery" value="Entrega expressa">
+                <div>
+                  <strong>Entrega expressa</strong>
+                  <p>Receba em até 2 dias úteis</p>
+                </div>
+                <span>R$ 34,90</span>
+              </label>
+
+              <label>
+                <input type="radio" name="delivery" value="Retirar na loja">
+                <div>
+                  <strong>Retirar na loja</strong>
+                  <p>Retirada sem custo</p>
+                </div>
+                <span>Grátis</span>
+              </label>
+
+            </div>
+
+            <div class="checkout-navigation">
+
+              <button type="button" class="back-checkout" data-back="1">
+                Voltar
+              </button>
+
+              <button type="button" class="next-checkout" data-next="3">
+                Continuar para pagamento
+              </button>
+
+            </div>
+
+          </section>
+
+          <section class="checkout-stage" data-stage="3">
+
+            <h3>Pagamento</h3>
+
+            <div class="payment-options">
+
+              <label>
+                <input type="radio" name="payment" value="PIX" checked>
+                <span>💠</span>
+                <div>
+                  <strong>PIX</strong>
+                  <p>Aprovação rápida</p>
+                </div>
+              </label>
+
+              <label>
+                <input type="radio" name="payment" value="Cartão de crédito">
+                <span>💳</span>
+                <div>
+                  <strong>Cartão de crédito</strong>
+                  <p>Parcele em até 12x</p>
+                </div>
+              </label>
+
+              <label>
+                <input type="radio" name="payment" value="Dinheiro na entrega">
+                <span>💵</span>
+                <div>
+                  <strong>Dinheiro na entrega</strong>
+                  <p>Pague ao receber</p>
+                </div>
+              </label>
+
+            </div>
+
+            <div class="form-group">
+              <label for="customerNote">Observação</label>
+              <textarea id="customerNote" placeholder="Ex: entregar depois das 18h..."></textarea>
+            </div>
+
+            <div class="checkout-navigation">
+
+              <button type="button" class="back-checkout" data-back="2">
+                Voltar
+              </button>
+
+              <button type="submit" class="send-order-button">
+                Enviar pedido no WhatsApp
+              </button>
+
+            </div>
+
+          </section>
+
+        </form>
+
+        <aside class="checkout-summary">
+
+          <h3>Resumo da compra</h3>
+
+          <div id="checkoutItems">
+            <p class="empty-cart">Nenhum produto no pedido.</p>
+          </div>
+
+          <div class="checkout-values">
+
+            <div>
+              <span>Produtos</span>
+              <strong id="checkoutProductsTotal">R$ 0,00</strong>
+            </div>
+
+            <div>
+              <span>Entrega</span>
+              <strong id="checkoutShipping">R$ 19,90</strong>
+            </div>
+
+            <div class="checkout-total">
+              <span>Total</span>
+              <strong id="checkoutTotal">R$ 0,00</strong>
+            </div>
+
+          </div>
+
+          <div class="secure-box">
+            <span>🔒</span>
+            <p>Compra protegida. Checkout demonstrativo com envio pelo WhatsApp.</p>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="login-modal" id="loginModal">
+
+    <div class="login-box">
+
+      <button class="close-login" id="closeLogin">×</button>
+
+      <span class="login-icon">👤</span>
+
+      <h2>Entrar na conta</h2>
+
+      <p>Acesso demonstrativo para mostrar login em projeto de e-commerce.</p>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="cliente@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+          <input type="password" id="loginPassword" placeholder="Digite sua senha" required>
+        </div>
+
+        <button type="submit">
+          Entrar
+        </button>
+
+      </form>
+
+      <small>Login fake apenas para demonstração visual.</small>
+
+    </div>
+
+  </section>
+
+  <div class="toast" id="toast">
+    Produto adicionado ao carrinho.
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/countdown.js"></script>
+
+</body>
+</html>
