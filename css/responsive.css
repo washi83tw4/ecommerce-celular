@@ -1,6 +1,5 @@
 @media(max-width:1200px){
 
-  .benefits,
   .quick-categories,
   .reviews-grid,
   .related-grid,
@@ -53,6 +52,10 @@
 
 @media(max-width:768px){
 
+  body{
+    overflow-x:hidden;
+  }
+
   .top-offer{
     display:none;
   }
@@ -64,6 +67,7 @@
   .header-content{
     flex-direction:column;
     gap:16px;
+    align-items:center;
   }
 
   .logo{
@@ -84,6 +88,7 @@
     width:100%;
     justify-content:center;
     flex-wrap:wrap;
+    gap:12px;
   }
 
   .menu{
@@ -100,11 +105,20 @@
 
   .hero{
     margin:0;
-    height:680px;
+    height:auto;
+    min-height:620px;
+    overflow:hidden;
+  }
+
+  .carousel-slide{
+    width:100%;
+    padding:35px 22px;
+    gap:25px;
   }
 
   .hero h2{
-    font-size:38px;
+    font-size:34px;
+    max-width:100%;
   }
 
   .hero p{
@@ -116,12 +130,41 @@
     height:40px !important;
   }
 
+  .premium-showcase,
+  .phone-preview{
+    width:320px;
+    height:260px;
+    transform:scale(.8);
+  }
+
+  .premium-card,
+  .phone-card{
+    width:145px;
+    height:260px;
+    border-radius:24px;
+  }
+
+  .premium-two,
+  .card-two{
+    left:90px;
+  }
+
   .quick-categories,
   .reviews-grid,
   .related-grid,
   .footer,
-  .admin-stats{
+  .admin-stats,
+  .admin-dashboard{
     grid-template-columns:1fr;
+    gap:24px;
+  }
+
+  .quick-categories{
+    margin-top:30px;
+  }
+
+  .quick-card{
+    padding:32px 28px;
   }
 
   .main-container{
@@ -147,29 +190,101 @@
     width:100%;
   }
 
+  .checkout-modal{
+    align-items:flex-start;
+    padding:10px;
+  }
+
+  .checkout-box{
+    max-height:95vh;
+    width:100%;
+    border-radius:18px;
+  }
+
+  .checkout-header{
+    padding:22px;
+  }
+
+  .checkout-header h2{
+    font-size:30px;
+  }
+
+  .checkout-content{
+    display:block;
+    padding:20px;
+  }
+
+  .checkout-summary{
+    margin-top:25px;
+  }
+
+  .checkout-steps{
+    overflow-x:auto;
+    justify-content:flex-start;
+    gap:6px;
+    padding:20px 10px;
+  }
+
+  .checkout-line{
+    width:35px;
+  }
+
   .admin-layout{
-    grid-template-columns:1fr;
+    display:block;
   }
 
   .admin-sidebar{
+    width:100%;
+    min-height:auto;
+    padding:24px;
     gap:30px;
   }
 
+  .admin-menu{
+    gap:8px;
+  }
+
+  .admin-menu a{
+    padding:14px;
+  }
+
   .admin-content{
+    width:100%;
     padding:20px;
+  }
+
+  .admin-header h1{
+    font-size:32px;
   }
 
   .admin-form-grid{
     grid-template-columns:1fr;
   }
 
-  .footer{
-    padding:45px 25px;
-    text-align:left;
+  .product-page{
+    display:block;
+    padding:20px;
+    overflow:hidden;
   }
 
-  .product-page{
-    padding:25px 15px;
+  .product-gallery,
+  .product-details{
+    width:100%;
+  }
+
+  .main-product-image{
+    height:360px;
+  }
+
+  .main-product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .gallery-thumbs{
+    display:flex;
+    overflow-x:auto;
   }
 
   .product-details h1{
@@ -180,12 +295,14 @@
     font-size:38px;
   }
 
-  .product-actions{
+  .product-actions,
+  .shipping-form{
     flex-direction:column;
   }
 
-  .shipping-form{
-    flex-direction:column;
+  .footer{
+    padding:45px 25px;
+    text-align:left;
   }
 
 }
@@ -193,11 +310,11 @@
 @media(max-width:600px){
 
   .hero{
-    height:620px;
+    min-height:600px;
   }
 
   .hero h2{
-    font-size:32px;
+    font-size:30px;
   }
 
   .hero p{
@@ -206,11 +323,7 @@
 
   .phone-preview,
   .premium-showcase{
-    transform:scale(.58);
-  }
-
-  .quick-card{
-    padding:24px;
+    transform:scale(.72);
   }
 
   .product-title{
@@ -240,186 +353,12 @@
     font-size:28px;
   }
 
-  .admin-header h1{
-    font-size:34px;
-  }
-
-  .product-details h1{
-    font-size:32px;
-  }
-
-  .checkout-box{
-    border-radius:18px;
-  }
-
-  .checkout-header{
-    padding:22px;
-  }
-
-  .checkout-steps{
-    gap:6px;
-    padding:20px 10px;
-  }
-
-  .checkout-line{
-    width:35px;
-  }
-
-}
-@media(max-width:768px){
-
-  body{
-    overflow-x:hidden;
-  }
-
-  .admin-layout{
-    display:block;
-  }
-
-  .admin-sidebar{
-    width:100%;
-    min-height:auto;
-    padding:24px;
-  }
-
-  .admin-menu{
-    gap:8px;
-  }
-
-  .admin-content{
-    width:100%;
-    padding:20px;
-  }
-
-  .admin-header h1{
-    font-size:32px;
-  }
-
-  .admin-dashboard{
-    grid-template-columns:1fr;
-  }
-
-  .hero{
-    height:auto;
-    min-height:620px;
-    overflow:hidden;
-  }
-
-  .carousel-slide{
-    width:100%;
-    padding:35px 22px;
-    gap:25px;
-  }
-
-  .hero h2{
-    font-size:34px;
-    max-width:100%;
-  }
-
-  .premium-showcase,
-  .phone-preview{
-    width:320px;
-    height:260px;
-    transform:scale(.8);
-  }
-
-  .premium-card,
-  .phone-card{
-    width:145px;
-    height:260px;
-    border-radius:24px;
-  }
-
-  .premium-two,
-  .card-two{
-    left:90px;
-  }
-
-  .product-page{
-    display:block;
-    padding:20px;
-    overflow:hidden;
-  }
-
-  .product-gallery,
-  .product-details{
-    width:100%;
-  }
-
-  .main-product-image{
-    height:360px;
-  }
-
-  .main-product-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-  }
-
-  .gallery-thumbs{
-    display:flex;
-    overflow-x:auto;
-  }
-
-  .checkout-modal{
-    align-items:flex-start;
-    padding:10px;
-  }
-
-  .checkout-box{
-    max-height:95vh;
-    width:100%;
-  }
-
-  .checkout-header h2{
-    font-size:30px;
-  }
-
-  .checkout-content{
-    display:block;
-    padding:20px;
-  }
-
-  .checkout-summary{
-    margin-top:25px;
-  }
-
-  .checkout-steps{
-    overflow-x:auto;
-    justify-content:flex-start;
-  }
-
-  .footer{
-    grid-template-columns:1fr;
-    gap:28px;
-  }
-}
-
-@media(max-width:480px){
-
-  .header-content{
-    align-items:center;
-  }
-
-  .logo{
-    font-size:32px;
-  }
-
-  .hero h2{
-    font-size:30px;
-  }
-
-  .premium-showcase,
-  .phone-preview{
-    transform:scale(.72);
-  }
-
   .admin-logo{
     font-size:34px;
   }
 
-  .admin-menu a{
-    padding:14px;
+  .admin-header h1{
+    font-size:34px;
   }
 
   .main-product-image{
@@ -429,4 +368,29 @@
   .product-details h1{
     font-size:30px;
   }
+
+}
+
+@media(max-width:420px){
+
+  .logo{
+    font-size:32px;
+  }
+
+  .search-box input{
+    font-size:14px;
+  }
+
+  .search-box button{
+    width:64px;
+  }
+
+  .header-actions button{
+    padding:12px 14px;
+  }
+
+  .quick-card{
+    padding:30px 24px;
+  }
+
 }
